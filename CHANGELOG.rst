@@ -3,12 +3,16 @@ Changelog
 =========
 
 
-1.10.0 (2026-11-12)
+1.10.0 (2026-12-02)
 ===================
 
 - Drop support python 3.10, add python 3.15
 - CRON: POSIX semantics for range steps in all fields (breaking change for schedules with day/month)
 - Agent hooks: run ``pre_stop`` hooks before transport shutdown ``post_stop`` after
+- Launcher: heartbeat supervision of agent processes, hung event loop stops the group
+- MicroAgent: new ``healthcheck()`` hook, unhealthy agent stops the group
+- Launcher: reject running without agents
+- Launcher: parallel graceful stop of the group
 
 
 1.9.1 (2026-11-11)

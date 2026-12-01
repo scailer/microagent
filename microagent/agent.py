@@ -224,6 +224,18 @@ class MicroAgent:
 
         await self.hook.post_stop()
 
+    async def healthcheck(self) -> bool:
+        '''
+            Health probe of the agent, called by the launcher periodically.
+
+            The default implementation considers the agent always healthy.
+            Override it to check the agent-specific state, return ``False``
+            to signal the launcher that the agent process is failed
+            (the whole deployment group will be stopped).
+        '''
+
+        return True
+
     @staticmethod
     async def run_servers(servers: Iterable[Callable]) -> None:
         await asyncio.gather(*[server() for server in servers])
